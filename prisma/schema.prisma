@@ -1,0 +1,114 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+enum Role {
+    USER
+    ADMIN
+}
+
+enum OrderStatus {
+    PENDING
+    PAID
+    PROCESSING
+    SHIPPED
+    DELIVERED
+    CANCELLED
+    FAILED
+}
+
+enum PaymentStatus {
+    PENDING
+    PROCESSING
+    PAID
+    FAILED
+    EXPIRED
+    REFUNDED
+    CANCELLED
+}
+
+generator client {
+    provider = "prisma-client-js"
+}
+
+datasource db {
+    provider = "postgresql"
+    url      = env("DATABASE_URL")
+}
+
+model User {
+    id        String   @id @default(uuid()) @db.Uuid
+    email     String   @unique
+    password  String
+    name      String?
+    role      Role     @default(USER)
+    createdAt DateTime @default(now())
+
+    carts Cart?
+}
+
+model CartItem {
+    id        String @id @default(uuid()) @db.Uuid
+    cartId    String @db.Uuid
+    productId String @db.Uuid
+    quantity  Int
+
+    cart    Cart    @relation(fields: [cartId], references: [id])
+    product Product @relation(fields: [productId], references: [id])
+}
+
+model Cart {
+    id        String   @id @default(uuid()) @db.Uuid
+    userId    String   @unique @db.Uuid
+    createdAt DateTime @default(now())
+
+    user  User       @relation(fields: [userId], references: [id])
+    items CartItem[]
+}
+
+model Product {
+    id          String   @id @default(uuid()) @db.Uuid
+    name        String
+    description String
+    price       Int
+    createdAt   DateTime @default(now())
+
+    cartItem   CartItem[]
+    categories Category[]  @relation("ProductCategories")
+    orderItem  OrderItem[]
+}
+
+model Category {
+    id   String @id @default(uuid()) @db.Uuid
+    name String
+
+    products Product[] @relation("ProductCategories")
+}
+
+model Orders {
+    id     String      @id @default(uuid()) @db.Uuid
+    userId String      @db.Uuid
+    status OrderStatus @default(PENDING)
+
+    orderItem OrderItem[]
+}
+
+model OrderItem {
+    id        String @id @default(uuid()) @db.Uuid
+    orderId   String @db.Uuid
+    productId String @db.Uuid
+    quantity  Int
+    unitPride Float
+
+    order   Orders  @relation(fields: [orderId], references: [id])
+    product Product @relation(fields: [productId], references: [id])
+}
+
+model Payment {
+    id      String        @id @default(uuid()) @db.Uuid
+    orderId String        @db.Uuid
+    method  String
+    status  PaymentStatus @default(PENDING)
+}
