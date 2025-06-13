@@ -1,10 +1,10 @@
 // src/prisma/prisma.module.ts
 import { Global, Module } from '@nestjs/common';
-import { PrismaService } from './prisma.service';
+import { DbService } from './prisma.service';
 
 @Global()
 @Module({
-    providers: [PrismaService],
-    exports: [PrismaService],
+    providers: [DbService],
+    exports: [DbService],
 })
 export class PrismaModule { }

@@ -11,11 +11,14 @@ async function bootstrap() {
     app.setGlobalPrefix('api')
     app.useGlobalPipes(
         new ValidationPipe({
-            whitelist: true,             // hapus field yang tidak didefinisikan di DTO
-            forbidNonWhitelisted: true,  // lempar error jika ada field asing
-            transform: true,             // otomatis ubah tipe (string -> number, dll)
+            whitelist: true,
+            forbidNonWhitelisted: true,
+            transform: true,
         }),
     );
-    await app.listen(process.env.PORT ?? 3000);
+
+    const port = process.env.PORT ?? 3000
+    await app.listen(port);
+    console.log(`Listening on http://localhost:${port}/api`)
 }
 bootstrap();
