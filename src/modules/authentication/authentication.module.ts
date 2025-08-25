@@ -1,14 +1,16 @@
 import { Module } from '@nestjs/common';
-import { AuthenticationService } from './authentication/authentication.service';
-import { AuthenticationController } from './authentication/authentication.controller';
+import { AuthenticationService } from './authentication.service';
+import { AuthenticationController } from './authentication.controller';
 import { WinstonModule } from 'nest-winston';
 import { winstonLoggerConfig } from 'src/config/winston.config';
-import { PrismaModule } from 'prisma/prisma.module';
-import { UsersService } from 'src/users/users/users.service';
+import { PrismaModule } from 'src/database/prisma.module';
+import { UsersService } from 'src/modules/users/users.service';
 import { PassportModule } from '@nestjs/passport';
 import { LocalStrategy } from 'src/config/localStrategy.config';
 import { JwtModule } from '@nestjs/jwt';
 import { ConfigModule, ConfigService } from '@nestjs/config';
+import { JwtAuthGuard } from 'src/config/jwt-auth.guard';
+import { JwtStrategy } from 'src/config/jwtStrategy.config';
 
 @Module({
     imports: [
@@ -24,7 +26,8 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
             }),
         }),
     ],
-    providers: [AuthenticationService, UsersService, LocalStrategy],
+    providers: [AuthenticationService, UsersService, LocalStrategy, JwtAuthGuard, JwtStrategy],
+    exports: [JwtAuthGuard],
     controllers: [AuthenticationController]
 })
 export class AuthenticationModule { }

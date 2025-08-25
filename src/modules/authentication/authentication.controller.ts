@@ -1,5 +1,5 @@
 import { Body, ConflictException, Controller, Inject, InternalServerErrorException, LoggerService, NotFoundException, Post, UnauthorizedException, } from '@nestjs/common';
-import { LoginDto, RegisterDto } from '../dto/authentication.dto';
+import { LoginDto, RegisterDto } from './dto/authentication.dto';
 import { WINSTON_MODULE_NEST_PROVIDER } from 'nest-winston';
 import { AuthenticationService } from './authentication.service';
 

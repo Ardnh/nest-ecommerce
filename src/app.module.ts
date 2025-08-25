@@ -1,23 +1,23 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
-import { AppController } from './app.controller';
-import { AppService } from './app.service';
-import { UsersModule } from './users/users.module';
-import { AuthenticationModule } from './authentication/authentication.module';
-import { PrismaModule } from '../prisma/prisma.module';
-import { JwtAuthGuard } from './config/jwt-auth.guard';
+import { UsersModule } from './modules/users/users.module';
+import { AuthenticationModule } from './modules/authentication/authentication.module';
+import { PrismaModule } from './database/prisma.module';
+import { CategoryModule } from './modules/category/category.module';
+import { ProductModule } from './modules/product/product.module';
+import { ProductService } from './modules/product/product.service';
 
 @Module({
     imports: [
         PrismaModule,
         UsersModule,
         AuthenticationModule,
+        CategoryModule,
         ConfigModule.forRoot({
             isGlobal: true,
         }),
+        ProductModule,
     ],
-    controllers: [AppController],
-    providers: [AppService, JwtAuthGuard],
-    exports: [JwtAuthGuard]
+    providers: [ProductService],
 })
 export class AppModule { }

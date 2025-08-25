@@ -1,0 +1,19 @@
+| Exception Class                 | Status Code | Deskripsi                             |
+| ------------------------------- | ----------- | ------------------------------------- |
+| `BadRequestException`           | 400         | Data input salah atau tidak valid     |
+| `UnauthorizedException`         | 401         | Tidak terautentikasi                  |
+| `ForbiddenException`            | 403         | Terautentikasi, tapi tidak punya izin |
+| `NotFoundException`             | 404         | Resource tidak ditemukan              |
+| `MethodNotAllowedException`     | 405         | Method HTTP tidak diizinkan           |
+| `NotAcceptableException`        | 406         | Format response tidak bisa diterima   |
+| `RequestTimeoutException`       | 408         | Permintaan timeout                    |
+| `ConflictException`             | 409         | Konflik data (duplikasi, dll)         |
+| `GoneException`                 | 410         | Resource sudah tidak tersedia         |
+| `PayloadTooLargeException`      | 413         | Body request terlalu besar            |
+| `UnsupportedMediaTypeException` | 415         | Content-Type tidak didukung           |
+| `UnprocessableEntityException`  | 422         | Data valid tapi tidak bisa diproses   |
+| `InternalServerErrorException`  | 500         | Error sistem/server                   |
+| `NotImplementedException`       | 501         | Fitur belum diimplementasikan         |
+| `BadGatewayException`           | 502         | Error dari layanan upstream           |
+| `ServiceUnavailableException`   | 503         | Server sedang tidak tersedia          |
+| `GatewayTimeoutException`       | 504         | Timeout saat akses ke layanan lain    |

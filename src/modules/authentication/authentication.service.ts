@@ -1,18 +1,20 @@
 import { Inject, Injectable, LoggerService, NotFoundException, UnauthorizedException } from '@nestjs/common';
 import { WINSTON_MODULE_NEST_PROVIDER } from 'nest-winston';
-import { DbService } from 'prisma/prisma.service';
-import { UsersService } from 'src/users/users/users.service';
-import { LoginDto, RegisterDto } from '../dto/authentication.dto';
+import { DbService } from 'src/database/prisma.service';
+import { UsersService } from 'src/modules/users/users.service';
+import { LoginDto, RegisterDto } from './dto/authentication.dto';
 import * as bcrypt from 'bcrypt'
 import { User } from '@prisma/client';
 import { JwtService } from '@nestjs/jwt';
-import { JwtPayload } from '../model';
+import { JwtPayload } from './model';
 
 @Injectable()
 export class AuthenticationService {
 
     constructor(
-        @Inject(WINSTON_MODULE_NEST_PROVIDER) private readonly logger: LoggerService,
+        @Inject(WINSTON_MODULE_NEST_PROVIDER)
+        private readonly logger: LoggerService,
+
         private readonly db: DbService,
         private readonly userService: UsersService,
         private jwtService: JwtService
@@ -22,12 +24,12 @@ export class AuthenticationService {
 
         const user = await this.userService.findByEmail(data.email)
         if (!user) {
-            throw new NotFoundException()
+            throw new NotFoundException("User not found")
         }
 
         const passwordIsValid = await bcrypt.compare(data.password, user.password)
         if (!passwordIsValid) {
-            throw new UnauthorizedException()
+            throw new UnauthorizedException("Invalid password")
         }
 
         const jwtPayload: JwtPayload = {
