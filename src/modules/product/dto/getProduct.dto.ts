@@ -6,22 +6,22 @@ import {
     IsUUID,
     Min,
     Max,
-    IsDateString,
+    IsDateString
 } from 'class-validator';
 import { Type } from 'class-transformer';
 
 export enum ProductSortBy {
     CREATED_AT = 'createdAt',
     PRICE = 'price',
-    NAME = 'name',
+    NAME = 'name'
 }
 
 export enum SortOrder {
     ASC = 'asc',
-    DESC = 'desc',
+    DESC = 'desc'
 }
 
-export class GetProductsDto {
+export class GetProductsParamsDto {
     // Pagination
     @IsOptional()
     @Type(() => Number)
